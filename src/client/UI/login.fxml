@@ -14,7 +14,7 @@
             <TextField fx:id="usernameTextField" layoutX="76.0" layoutY="48.0" />
             <Label layoutX="122.0" layoutY="24.0" text="Username" />
             <Label layoutX="126.0" layoutY="84.0" text="Password" />
-            <Button fx:id="loginButton" layoutX="75.0" layoutY="154.0" mnemonicParsing="false" text="Login" />
+            <Button fx:id="loginButton" layoutX="75.0" layoutY="154.0" mnemonicParsing="false" onAction="#handleLogin" text="Login" />
             <Button fx:id="createAccountButton" layoutX="127.0" layoutY="154.0" mnemonicParsing="false" onAction="#openCreateWindow" text="Create Account" />
             <PasswordField fx:id="passwordField" layoutX="75.0" layoutY="112.0" />
             <Label fx:id="statusLabel" layoutX="135.0" layoutY="192.0" />
