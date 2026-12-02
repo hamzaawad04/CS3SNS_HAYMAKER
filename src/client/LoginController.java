@@ -11,14 +11,6 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
-import javafx.stage.StageStyle;
-import server.DatabaseManager;
-
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.io.PrintWriter;
-import java.net.Socket;
 
 public class LoginController {
     
@@ -26,27 +18,21 @@ public class LoginController {
     @FXML private PasswordField passwordField;
     @FXML private Label statusLabel;
 
-    private static final String SERVER_HOST = "localhost";
-    private static final int SERVER_PORT = 5000;
-
-    private Socket socket;
-    private PrintWriter out;
-    private BufferedReader in;
-
     @FXML 
     private void handleLogin(ActionEvent event) {
         String username = usernameTextField.getText().trim();
         String password = passwordField.getText().trim();
 
-        if(username.isEmpty() || password.isEmpty()) {
+        if (username.isEmpty() || password.isEmpty()) {
             statusLabel.setText("Please enter both username and password");
+            return;
+        }
+
+        String result = ChatClient.login(username, password);
+        if ("LOGIN_OK".equals(result)) {
+            openChatWindow(event);
         } else {
-            authenticateUser(username, password);
-            if(authenticateUser(username, password)) {
-                openChatWindow(event);
-            } else {
-                statusLabel.setText("Incorrect username or password.");
-            }
+            statusLabel.setText(result);
         }
 
     }
@@ -87,13 +73,5 @@ public class LoginController {
         }
     }
 
-    private boolean authenticateUser(String username, String password) {
-        try {
-            return DatabaseManager.validateUser(username, password);
-        } catch (Exception e) {
-            e.printStackTrace();
-            return false;
-        }
-    }
 }
 

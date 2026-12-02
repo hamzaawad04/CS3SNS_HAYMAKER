@@ -11,8 +11,6 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
-import javafx.stage.StageStyle;
-import server.DatabaseManager;
 
 public class CreateAccountController {
 
@@ -25,13 +23,17 @@ public class CreateAccountController {
         String username = usernameTextField.getText().trim();
         String password = passwordField.getText().trim();
 
-        if (username.isEmpty()) {
-            statusLabel.setText("Please enter both username and password");
-        } else {
-            DatabaseManager.registerUser(username, password);
+        if (username.isEmpty() || password.isEmpty()) {
+            statusLabel.setText("Please enter both username and password.");
+            return;
+        }
+
+        String result = ChatClient.register(username, password);
+        if ("REGISTER_OK".equals(result)) {
             openLoginWindow(event);
-            statusLabel.setText("Successfully registered! You may now login");
-        } 
+        } else {
+            statusLabel.setText(result);
+        }
     }
 
     @FXML 

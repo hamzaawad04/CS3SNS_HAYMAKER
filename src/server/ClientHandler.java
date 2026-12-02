@@ -6,7 +6,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
-import java.nio.charset.StandardCharsets;
+import java.nio.charset.StandardCharsets;;
 
 public class ClientHandler implements Runnable {
 
@@ -32,22 +32,42 @@ public class ClientHandler implements Runnable {
 
             output = writer;
             connection.setSoTimeout(30000);
-            writer.println("Enter username:");
-            String name = input.readLine();
+            String authLine = input.readLine();
 
-            if (name == null || !name.matches("[A-Za-z0-9_]{1,20}")) {
-                writer.println("ERROR: Invalid username.");
+            if (authLine == null) {
                 return;
             }
 
+            if (authLine.startsWith("REGISTER|")) {
+                String[] parts = authLine.split("\\|", 3);
+                if (parts.length == 3 && parts[1].matches("[A-Za-z0-9_]{1,20}") && DatabaseManager.registerUser(parts[1], parts[2])) {
+                    writer.println("REGISTER_OK");
+                } else {
+                    writer.println("ERROR: Registration failed or username taken");
+                }
+                return;
+            }
+
+            if (!authLine.startsWith("LOGIN|")) {
+                writer.println("ERROR: Invalid protocol");
+                return;
+            }
+
+            String[] parts = authLine.split("\\|", 3);
+            if (parts.length != 3 || !DatabaseManager.validateUser(parts[1], parts[2])) {
+                writer.println("ERROR: Invalid username or password.");
+                return;
+            }
+
+            String name = parts[1];
             if (!server.addClient(this, name)) {
-                writer.println("ERROR: Username already taken.");
+                writer.println("ERROR: User is already logged in.");
                 return;
             }
 
             username = name;
             connection.setSoTimeout(0);
-            writer.println("SYSTEM: Connected as " + username);
+            writer.println("LOGIN_OK");
             server.broadcast("SYSTEM: " + username + " joined the chat.");
 
             long windowStart = System.currentTimeMillis();
