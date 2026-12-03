@@ -13,8 +13,8 @@
             "name": "2. ChatClient UI (Plaintext)",
             "request": "launch",
             "mainClass": "client.ChatClient",
-            "args": ["plain", "127.0.0.1", "5555"],
-            "vmArgs": "--module-path \"C:/Program Files (x86)/javafx-sdk-27.0.1.1/lib\" --add-modules javafx.controls,javafx.fxml"
+            "args": ["plain", "10.76.118.244", "5555"],
+            "vmArgs": "--module-path /usr/share/openjfx/lib --add-modules javafx.controls,javafx.fxml"
         },
         {
             "type": "java",
@@ -22,7 +22,7 @@
             "request": "launch",
             "mainClass": "server.ChatServer",
             "args": ["tls", "5555"],
-            "vmArgs": "-Djavax.net.ssl.keyStore=\"C:/Users/hamza/server-keystore.p12\" -Djavax.net.ssl.keyStorePassword=changeit -Djavax.net.ssl.keyStoreType=PKCS12"
+            "vmArgs": "-Djavax.net.ssl.keyStore=${env:HOME}/chat-keys/server-keystore.p12 -Djavax.net.ssl.keyStorePassword=changeit -Djavax.net.ssl.keyStoreType=PKCS12"
         },
         {
             "type": "java",
@@ -30,7 +30,7 @@
             "request": "launch",
             "mainClass": "client.ChatClient",
             "args": ["tls", "127.0.0.1", "5555"],
-            "vmArgs": "--module-path \"C:/Program Files (x86)/javafx-sdk-27.0.1.1/lib\" --add-modules javafx.controls,javafx.fxml -Djavax.net.ssl.trustStore=\"C:/Users/hamza/client-truststore.p12\" -Djavax.net.ssl.trustStorePassword=changeit -Djavax.net.ssl.trustStoreType=PKCS12"
+            "vmArgs": "--module-path /usr/share/openjfx/lib --add-modules javafx.controls,javafx.fxml -Djavax.net.ssl.trustStore=${env:HOME}/chat-keys/client-truststore.p12 -Djavax.net.ssl.trustStorePassword=changeit -Djavax.net.ssl.trustStoreType=PKCS12"
         }
     ]
 }
