@@ -11,34 +11,28 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
-import javafx.stage.StageStyle;
-
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.io.PrintWriter;
-import java.net.Socket;
 
 public class LoginController {
     
     @FXML private TextField usernameTextField;
-    @FXML private PasswordField passwordTextField;
+    @FXML private PasswordField passwordField;
     @FXML private Label statusLabel;
-
-    private static final String SERVER_HOST = "localhost";
-    private static final int SERVER_PORT = 5000;
-
-    private Socket socket;
-    private PrintWriter out;
-    private BufferedReader in;
 
     @FXML 
     private void handleLogin(ActionEvent event) {
         String username = usernameTextField.getText().trim();
-        String password = passwordTextField.getText().trim();
+        String password = passwordField.getText().trim();
 
-        if(username.isEmpty() || password.isEmpty()) {
+        if (username.isEmpty() || password.isEmpty()) {
             statusLabel.setText("Please enter both username and password");
+            return;
+        }
+
+        String result = ChatClient.login(username, password);
+        if ("LOGIN_OK".equals(result)) {
+            openChatWindow(event);
+        } else {
+            statusLabel.setText(result);
         }
 
     }
@@ -60,7 +54,24 @@ public class LoginController {
         }
     }
 
-    // private boolean authenticateUser(String username, String password) {
+    @FXML
+    private void openChatWindow(ActionEvent event) {
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource("UI/chat.fxml"));
+            Scene scene = new Scene(root);
 
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+            scene.setFill(Color.TRANSPARENT);
+
+            stage.setScene(scene);
+            stage.centerOnScreen();
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+            statusLabel.setText("Error loading chat window");
+        }
     }
+
+}
 

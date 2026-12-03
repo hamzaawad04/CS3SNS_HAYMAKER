@@ -1,23 +1,36 @@
 {
-    // Use IntelliSense to learn about possible attributes.
-    // Hover to view descriptions of existing attributes.
-    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
     "configurations": [
         {
             "type": "java",
-            "name": "DatabaseManager",
+            "name": "1. ChatServer (Plaintext)",
             "request": "launch",
-            "mainClass": "server.DatabaseManager",
-            "projectName": "CS3SNS_HAYMAKER_c6a3c65f"
+            "mainClass": "server.ChatServer",
+            "args": ["plain", "5555"]
         },
         {
             "type": "java",
-            "name": "Launch ChatClient",
+            "name": "2. ChatClient UI (Plaintext)",
             "request": "launch",
             "mainClass": "client.ChatClient",
-            "projectName": "CS3SNS_HAYMAKER_c6a3c65f",
+            "args": ["plain", "127.0.0.1", "5555"],
             "vmArgs": "--module-path \"C:/Program Files (x86)/javafx-sdk-27.0.1.1/lib\" --add-modules javafx.controls,javafx.fxml"
+        },
+        {
+            "type": "java",
+            "name": "3. ChatServer (TLS)",
+            "request": "launch",
+            "mainClass": "server.ChatServer",
+            "args": ["tls", "5555"],
+            "vmArgs": "-Djavax.net.ssl.keyStore=\"C:/Users/hamza/server-keystore.p12\" -Djavax.net.ssl.keyStorePassword=changeit -Djavax.net.ssl.keyStoreType=PKCS12"
+        },
+        {
+            "type": "java",
+            "name": "4. ChatClient UI (TLS)",
+            "request": "launch",
+            "mainClass": "client.ChatClient",
+            "args": ["tls", "127.0.0.1", "5555"],
+            "vmArgs": "--module-path \"C:/Program Files (x86)/javafx-sdk-27.0.1.1/lib\" --add-modules javafx.controls,javafx.fxml -Djavax.net.ssl.trustStore=\"C:/Users/hamza/client-truststore.p12\" -Djavax.net.ssl.trustStorePassword=changeit -Djavax.net.ssl.trustStoreType=PKCS12"
         }
     ]
 }

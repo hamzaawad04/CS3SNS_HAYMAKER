@@ -1,10 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.TitledPane?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<TitledPane animated="false" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="580.0" prefWidth="780.0" text="untitled" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/26">
+<TitledPane animated="false" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="580.0" prefWidth="780.0" stylesheets="@chatstyle.css" text="HM Messenger" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.ChatController">
   <content>
-    <AnchorPane fx:id="userTitlePane" minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+    <AnchorPane fx:id="userTitlePane" minHeight="0.0" minWidth="0.0" prefHeight="550.0" prefWidth="780.0" styleClass="content">
+      <children>
+        <Label fx:id="userLabel" layoutX="20.0" layoutY="14.0" text="Logged in as:" />
+        <TextArea fx:id="chatArea" editable="false" layoutX="20.0" layoutY="42.0" prefHeight="440.0" prefWidth="738.0" wrapText="true" />
+        <TextField fx:id="messageField" layoutX="20.0" layoutY="498.0" onAction="#handleSend" prefHeight="32.0" prefWidth="640.0" promptText="Type a message..." />
+        <Button fx:id="sendButton" layoutX="672.0" layoutY="498.0" mnemonicParsing="false" onAction="#handleSend" prefHeight="32.0" prefWidth="86.0" text="Send" />
+      </children>
+    </AnchorPane>
   </content>
 </TitledPane>
