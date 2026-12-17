@@ -13,8 +13,8 @@
             "name": "2. ChatClient UI (Plaintext)",
             "request": "launch",
             "mainClass": "client.ChatClient",
-            "args": ["plain", "127.0.0.1", "5555"],
-            "vmArgs": "--module-path \"C:/Program Files (x86)/javafx-sdk-27.0.1.1/lib\" --add-modules javafx.controls,javafx.fxml"
+            "args": ["plain", "10.76.118.244", "5555"],
+            "vmArgs": "--module-path /usr/share/openjfx/lib --add-modules javafx.controls,javafx.fxml --enable-native-access=javafx.graphics -Djava.library.path=/usr/lib/x86_64-linux-gnu/jni -Dprism.order=sw"
         },
         {
             "type": "java",
